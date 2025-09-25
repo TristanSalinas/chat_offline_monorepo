@@ -1,0 +1,22 @@
+services:
+  chat_offline_backend:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    container_name: chat_offline_backend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./back/.env
+    restart: unless-stopped
+
+  chat_offline_frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: chat_offline_frontend
+    ports:
+      - "80:80"
+    restart: unless-stopped
+    depends_on:
+      - chat_offline_backend
